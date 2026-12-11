@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CVora - صانع السيرة الذاتية</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#f3f5fa;
+color:#202b40;
+}
+header{
+background:#17243b;
+color:white;
+padding:22px;
+text-align:center;
+}
+header h1{margin:0;color:#65d6c4;font-size:32px}
+header p{margin-bottom:0;color:#cbd5e1}
+.container{
+max-width:1100px;
+margin:30px auto;
+padding:15px;
+}
+.card{
+background:white;
+padding:25px;
+border-radius:14px;
+margin-bottom:20px;
+box-shadow:0 3px 15px #0000000b;
+}
+h2{color:#17243b}
+input,textarea,select{
+width:100%;
+padding:12px;
+margin:7px 0 15px;
+border:1px solid #dce2eb;
+border-radius:8px;
+font-size:15px;
+}
+textarea{min-height:85px}
+button{
+border:0;
+padding:12px 20px;
+border-radius:8px;
+background:#19a995;
+color:white;
+font-size:15px;
+cursor:pointer;
+margin:5px;
+}
+button:hover{opacity:.85}
+.templates{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+gap:10px;
+}
+.template{
+padding:20px 10px;
+border:2px solid #dce2eb;
+border-radius:10px;
+text-align:center;
+cursor:pointer;
+}
+.template.active{
+border-color:#19a995;
+background:#e9faf7;
+}
+#preview{
+background:white;
+padding:30px;
+min-height:400px;
+border:1px solid #ddd;
+direction:auto;
+}
+#preview h1{color:#17243b}
+#preview h3{color:#19a995;border-bottom:1px solid #ddd;padding-bottom:6px}
+#preview .contact{color:#64748b}
+#preview.classic{font-family:Georgia,serif}
+#preview.modern{border-top
