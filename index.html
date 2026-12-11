@@ -172,10 +172,7 @@ flex-wrap:wrap;
 gap:10px;
 margin-top:20px;
 }
-button{
-cursor:pointer;
-font-family:inherit;
-}
+button{cursor:pointer;font-family:inherit}
 .action{
 padding:14px 24px;
 border:0;
@@ -185,12 +182,9 @@ color:#10243b;
 font-weight:bold;
 font-size:15px;
 }
-.action.dark{
-background:var(--navy);
-color:white;
-}
+.action.dark{background:var(--navy);color:white}
 
-/* PREVIEW */
+/* Resume Preview */
 #preview{
 background:white;
 padding:35px;
@@ -204,119 +198,133 @@ color:#159f8b;
 border-bottom:1px solid #ddd;
 padding-bottom:8px;
 }
-#preview p{
-line-height:1.8;
-white-space:pre-wrap;
-}
+#preview p{line-height:1.8;white-space:pre-wrap}
 
-/* MODERN TEMPLATE */
+/* Modern Template */
 #preview.modern{
 padding:0;
 border:0;
-border-radius:5px;
-overflow:hidden;
 background:#fff;
-color:#25364d;
-box-shadow:0 5px 25px #10243b12;
+min-height:800px;
+box-shadow:0 8px 35px #101c3215;
+font-family:Arial,sans-serif;
 }
 .modern-layout{
 display:grid;
-grid-template-columns:32% 68%;
-min-height:650px;
-direction:inherit;
+grid-template-columns:34% 66%;
+direction:ltr;
+min-height:800px;
 }
 .modern-sidebar{
 background:#101c32;
 color:#fff;
-padding:35px 24px;
+padding:38px 25px;
+direction:inherit;
+text-align:inherit;
 }
-.modern-avatar{
-width:75px;
-height:75px;
+.modern-sidebar .avatar{
+width:82px;
+height:82px;
 border-radius:50%;
 background:#28c5aa;
-color:#10243b;
+color:#101c32;
 display:flex;
 align-items:center;
 justify-content:center;
-font-size:30px;
+font-size:32px;
 font-weight:bold;
-margin-bottom:25px;
+margin:0 auto 20px;
 }
-.modern-sidebar h2{
-font-size:23px;
-line-height:1.5;
-color:#fff;
-margin:0 0 8px;
-overflow-wrap:anywhere;
+.modern-sidebar .side-name{
+font-size:25px;
+font-weight:bold;
+line-height:1.4;
+text-align:center;
+color:white;
+margin:0 0 7px;
 }
-.modern-job{
+.modern-sidebar .side-job{
+text-align:center;
 color:#28c5aa;
 font-size:14px;
-line-height:1.7;
-margin-bottom:30px;
+margin:0 0 30px;
+line-height:1.6;
 }
-.modern-side-title{
+.modern-sidebar h3{
 color:#28c5aa;
-font-size:15px;
-font-weight:bold;
+font-size:16px;
 border-bottom:1px solid #ffffff35;
 padding-bottom:9px;
-margin:25px 0 14px;
+margin:25px 0 13px;
 }
-.modern-contact{
-font-size:12px;
-line-height:2;
-color:#d4deea;
+.modern-sidebar p{
+color:#e0e8f1;
+font-size:13px;
+line-height:1.9;
+margin:7px 0;
 overflow-wrap:anywhere;
 }
 .modern-main{
-padding:40px 32px;
-background:#fff;
+padding:45px 38px;
+direction:inherit;
+text-align:inherit;
 }
-.modern-heading{
-font-size:13px;
-letter-spacing:2px;
-color:#28aa98;
-font-weight:bold;
-margin:0 0 12px;
-}
-.modern-section{
-margin-bottom:32px;
-}
-.modern-section h3{
-font-size:18px;
+.modern-main .main-heading{
+font-size:27px;
 color:#101c32;
+margin:0 0 8px;
+}
+.modern-main .main-job{
+color:#159f8b;
+font-size:16px;
+margin:0 0 25px;
+}
+.modern-main .cv-section{
+margin:28px 0;
+}
+.modern-main .cv-section h3{
+color:#101c32;
+font-size:18px;
 border-bottom:2px solid #28c5aa;
-padding-bottom:10px;
-margin:0 0 14px;
+padding-bottom:9px;
+margin:0 0 13px;
 }
-.modern-section p{
-font-size:13px;
+.modern-main .cv-section p{
+color:#46556a;
+font-size:14px;
 line-height:2;
-color:#56657a;
-white-space:pre-wrap;
 margin:0;
-overflow-wrap:anywhere;
+white-space:pre-wrap;
 }
-.modern-divider{
+.modern-main .empty-line{
+width:65px;
 height:3px;
-width:45px;
 background:#28c5aa;
-margin:15px 0 28px;
+margin:12px 0 20px;
 }
-
-/* OTHER TEMPLATES */
+.modern-main .experience-box{
+border-inline-start:3px solid #28c5aa;
+padding-inline-start:15px;
+}
+.modern-main .skills-list{
+display:flex;
+flex-wrap:wrap;
+gap:8px;
+}
+.modern-main .skill-tag{
+background:#eaf8f5;
+color:#167e70;
+padding:7px 12px;
+border-radius:5px;
+font-size:13px;
+}
 #preview.classic{font-family:Georgia,serif}
 #preview.elegant{
 text-align:center;
 border-top:7px double #b18b50;
 }
 #preview.sidebar{border-right:14px solid var(--navy)}
-#preview.minimal{
-border-top:2px solid #222;
-padding:45px
-}
+#preview.minimal{border-top:2px solid #222;padding:45px}
 
 footer{
 background:var(--navy);
@@ -333,58 +341,23 @@ footer strong{color:var(--teal)}
 .templates{grid-template-columns:repeat(2,1fr)}
 .card{padding:20px}
 header{padding:18px}
-
-.modern-layout{
-grid-template-columns:1fr;
-}
-.modern-sidebar{
-padding:28px 22px;
-}
-.modern-main{
-padding:28px 22px;
-}
-.modern-avatar{
-width:60px;
-height:60px;
-font-size:24px;
-}
+.modern-layout{grid-template-columns:1fr}
+.modern-sidebar{padding:30px 25px}
+.modern-main{padding:30px 24px}
+#preview.modern{min-height:auto}
 }
 
-/* PDF */
 @media print{
-@page{
-size:A4;
-margin:0;
-}
+@page{size:A4;margin:0}
 body{background:white}
-header,.hero,.features,footer,.editor,.no-print{
-display:none!important;
-}
-main{
-margin:0;
-padding:0;
-max-width:none;
-}
-.card{
-box-shadow:none;
-border:0;
-padding:0;
-margin:0;
-}
-#preview{
-border:0;
-border-radius:0;
-box-shadow:none;
-min-height:0;
-}
-#preview.modern{
--webkit-print-color-adjust:exact;
-print-color-adjust:exact;
-}
-.modern-sidebar{
--webkit-print-color-adjust:exact;
-print-color-adjust:exact;
-}
+header,.hero,.features,footer,.editor,.no-print{display:none!important}
+main{margin:0;padding:0;max-width:none}
+.card{box-shadow:none;border:0;padding:0;margin:0}
+#preview{border:0!important;box-shadow:none!important}
+#preview.modern{width:210mm;min-height:297mm}
+.modern-layout{min-height:297mm}
+.modern-sidebar{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.modern-sidebar,.modern-main{padding-top:35px}
 }
 </style>
 </head>
@@ -450,6 +423,15 @@ print-color-adjust:exact;
 <h2 id="skillsTitle">المهارات</h2>
 <textarea id="skills" placeholder="اكتب مهاراتك"></textarea>
 
+<h2 id="languagesTitle">اللغات</h2>
+<textarea id="languages" placeholder="اللغات التي تتقنها"></textarea>
+
+<h2 id="achievementsTitle">الإنجازات</h2>
+<textarea id="achievements" placeholder="أبرز إنجازاتك"></textarea>
+
+<h2 id="hobbiesTitle">الهوايات والاهتمامات</h2>
+<textarea id="hobbies" placeholder="هواياتك واهتماماتك"></textarea>
+
 <h2 id="templateTitle">اختر التصميم المناسب</h2>
 
 <div class="templates">
@@ -497,8 +479,7 @@ let selected="modern";
 
 const words={
 ar:{
-dir:"rtl",
-lang:"English",
+dir:"rtl",lang:"English",
 hero:"مستقبلك المهني يبدأ من <span>سيرتك الذاتية</span>",
 desc:"أنشئ سيرة ذاتية احترافية تبرز مهاراتك وخبراتك وتساعدك على الوصول إلى فرصتك القادمة.",
 start:"أنشئ سيرتك الآن",
@@ -512,6 +493,9 @@ summaryTitle:"الملخص المهني",
 experienceTitle:"الخبرات العملية",
 educationTitle:"التعليم",
 skillsTitle:"المهارات",
+languagesTitle:"اللغات",
+achievementsTitle:"الإنجازات",
+hobbiesTitle:"الهوايات والاهتمامات",
 templateTitle:"اختر التصميم المناسب",
 previewBtn:"معاينة السيرة الذاتية",
 pdfBtn:"تحميل PDF",
@@ -522,12 +506,13 @@ email:"البريد الإلكتروني",phone:"رقم الهاتف",
 address:"المدينة والدولة",summary:"اكتب نبذة عن نفسك",
 experience:"خبراتك وأعمالك السابقة",
 education:"الشهادات والمؤهلات",skills:"اكتب مهاراتك",
-sections:["الملخص المهني","الخبرات العملية","التعليم","المهارات"],
-contact:"معلومات التواصل"
+languages:"اللغات التي تتقنها",
+achievements:"أبرز إنجازاتك",
+hobbies:"هواياتك واهتماماتك",
+sections:["الملخص المهني","الخبرات العملية","التعليم","المهارات","اللغات","الإنجازات","الهوايات والاهتمامات"]
 },
 en:{
-dir:"ltr",
-lang:"العربية",
+dir:"ltr",lang:"العربية",
 hero:'Your Career Starts With <span>Your Resume</span>',
 desc:"Create a professional resume that highlights your skills and experience and helps you reach your next opportunity.",
 start:"Create Your Resume",
@@ -541,6 +526,9 @@ summaryTitle:"Professional Summary",
 experienceTitle:"Work Experience",
 educationTitle:"Education",
 skillsTitle:"Skills",
+languagesTitle:"Languages",
+achievementsTitle:"Achievements",
+hobbiesTitle:"Interests",
 templateTitle:"Choose Your Design",
 previewBtn:"Preview Resume",
 pdfBtn:"Download PDF",
@@ -548,22 +536,23 @@ previewTitle:"Resume Preview",
 hint:"Your resume will appear here.",
 name:"Full Name",job:"Job Title",
 email:"Email Address",phone:"Phone Number",
-address:"City and Country",summary:"Write a short professional summary",
+address:"City and Country",
+summary:"Write a short professional summary",
 experience:"Your previous work experience",
 education:"Your education and qualifications",
 skills:"Write your skills",
-sections:["Professional Summary","Work Experience","Education","Skills"],
-contact:"CONTACT"
+languages:"Languages you speak",
+achievements:"Your achievements",
+hobbies:"Your hobbies and interests",
+sections:["Professional Summary","Work Experience","Education","Skills","Languages","Achievements","Interests"]
 }
 };
 
 function toggleLang(){
 lang=lang==="ar"?"en":"ar";
 let t=words[lang];
-
 document.documentElement.lang=lang;
 document.documentElement.dir=t.dir;
-
 document.getElementById("langBtn").textContent=t.lang;
 
 const ids={
@@ -573,6 +562,9 @@ f3:"f3",f3d:"f3d",builderTitle:"builder",
 builderDesc:"builderDesc",personal:"personal",
 summaryTitle:"summaryTitle",experienceTitle:"experienceTitle",
 educationTitle:"educationTitle",skillsTitle:"skillsTitle",
+languagesTitle:"languagesTitle",
+achievementsTitle:"achievementsTitle",
+hobbiesTitle:"hobbiesTitle",
 templateTitle:"templateTitle",previewBtn:"previewBtn",
 pdfBtn:"pdfBtn",previewTitle:"previewTitle",
 previewHint:"hint"
@@ -584,10 +576,9 @@ if(id==="heroTitle")el.innerHTML=t[ids[id]];
 else el.textContent=t[ids[id]];
 });
 
-[
-"name","job","email","phone","address",
-"summary","experience","education","skills"
-].forEach(id=>{
+["name","job","email","phone","address","summary",
+"experience","education","skills","languages",
+"achievements","hobbies"].forEach(id=>{
 document.getElementById(id).placeholder=t[id];
 });
 
@@ -615,12 +606,8 @@ el.addEventListener("input",generate);
 });
 
 function generate(){
-
 let t=words[lang];
-
-let get=id=>escapeHTML(
-document.getElementById(id).value.trim()
-);
+let get=id=>escapeHTML(document.getElementById(id).value.trim());
 
 let name=get("name")||t.name;
 let job=get("job");
@@ -628,109 +615,95 @@ let email=get("email");
 let phone=get("phone");
 let address=get("address");
 
-let summary=get("summary");
-let experience=get("experience");
-let education=get("education");
-let skills=get("skills");
-
 let preview=document.getElementById("preview");
 
 if(selected==="modern"){
 
 let contact="";
+if(email)contact+=`<p>✉ ${email}</p>`;
+if(phone)contact+=`<p>☎ ${phone}</p>`;
+if(address)contact+=`<p>⌖ ${address}</p>`;
 
-if(email)contact+=`<div>${email}</div>`;
-if(phone)contact+=`<div>${phone}</div>`;
-if(address)contact+=`<div>${address}</div>`;
+let sidebarSections="";
+[
+["skills","skills"],
+["languages","languages"],
+["hobbies","hobbies"]
+].forEach(([id,label])=>{
+if(get(id)){
+let content=get(id).split(/[,،\n]/).filter(Boolean);
+sidebarSections+=`
+<h3>${t.sections[
+label==="skills"?3:label==="languages"?4:6
+]}</h3>
+<p>${content.map(x=>"• "+x.trim()).join("<br>")}</p>`;
+}
+});
 
-let sections="";
-
-const sectionData=[
-{title:t.sections[0],content:summary},
-{title:t.sections[1],content:experience},
-{title:t.sections[2],content:education},
-{title:t.sections[3],content:skills}
-];
-
-sectionData.forEach(section=>{
-if(section.content){
-sections+=`
-<section class="modern-section">
-<h3>${section.title}</h3>
-<p>${section.content}</p>
-</section>
-`;
+let mainSections="";
+[
+["summary",0],
+["experience",1],
+["education",2],
+["achievements",5]
+].forEach(([id,index])=>{
+if(get(id)){
+mainSections+=`
+<div class="cv-section">
+<h3>${t.sections[index]}</h3>
+<p>${get(id)}</p>
+</div>`;
 }
 });
 
 preview.className="modern";
-
 preview.innerHTML=`
 <div class="modern-layout">
-
 <aside class="modern-sidebar">
+<div class="avatar">${name.charAt(0)}</div>
+<h1 class="side-name">${name}</h1>
+<p class="side-job">${job}</p>
 
-<div class="modern-avatar">
-${name.charAt(0)}
-</div>
+<h3>${t.personal}</h3>
+${contact}
 
-<h2>${name}</h2>
-
-<div class="modern-job">${job}</div>
-
-<div class="modern-side-title">${t.contact}</div>
-
-<div class="modern-contact">
-${contact||"—"}
-</div>
-
+${sidebarSections}
 </aside>
 
 <div class="modern-main">
-
-<div class="modern-heading">CVORA / RESUME</div>
-
-<div class="modern-divider"></div>
-
-${sections||`<p>${t.hint}</p>`}
-
+<h1 class="main-heading">${name}</h1>
+<p class="main-job">${job}</p>
+<div class="empty-line"></div>
+${mainSections || `<p>${t.hint}</p>`}
 </div>
-
-</div>
-`;
-
+</div>`;
 return;
 }
 
-/* OTHER FOUR TEMPLATES */
-
+/* Other four templates remain on their original layout */
 let html=`
 <h1>${name}</h1>
 <h2>${job}</h2>
 <p>${email} | ${phone} | ${address}</p>
 `;
 
-sectionDataFallback();
-
-function sectionDataFallback(){
 [
-{title:t.sections[0],content:summary},
-{title:t.sections[1],content:experience},
-{title:t.sections[2],content:education},
-{title:t.sections[3],content:skills}
-].forEach(section=>{
-if(section.content){
-html+=`<h3>${section.title}</h3><p>${section.content}</p>`;
+["summary",0],
+["experience",1],
+["education",2],
+["skills",3],
+["languages",4],
+["achievements",5],
+["hobbies",6]
+].forEach(([id,index])=>{
+if(get(id)){
+html+=`<h3>${t.sections[index]}</h3><p>${get(id)}</p>`;
 }
 });
-}
 
 preview.className=selected;
 preview.innerHTML=html;
-
 }
-
-generate();
 </script>
 
 </body>
