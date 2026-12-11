@@ -2,83 +2,135 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CVora - صانع السيرة الذاتية</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CVora | AI CV Maker</title>
 <style>
 *{box-sizing:border-box}
-body{
-margin:0;
-font-family:Arial,sans-serif;
-background:#f3f5fa;
-color:#202b40;
+body{margin:0;background:#f1f4f9;color:#17243b;font-family:Arial,sans-serif}
+header{background:#17243b;color:white;text-align:center;padding:25px}
+header h1{color:#55d6bd;font-size:36px;margin:0}
+header p{color:#cbd5e1}
+main{max-width:1100px;margin:25px auto;padding:15px}
+.card{background:white;padding:24px;border-radius:14px;margin-bottom:20px;box-shadow:0 3px 15px #0001}
+h2{font-size:21px}
+input,textarea{width:100%;padding:13px;margin:7px 0 14px;border:1px solid #d5dce7;border-radius:8px;font-size:15px;font-family:inherit}
+textarea{min-height:90px}
+button{padding:12px 20px;border:0;border-radius:8px;background:#159f8b;color:white;font-size:15px;cursor:pointer;margin:5px}
+.templates{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.template{border:2px solid #ddd;padding:18px;text-align:center;border-radius:9px;cursor:pointer}
+.template.active{border-color:#159f8b;background:#e5faf5}
+#preview{background:white;padding:30px;min-height:400px;border:1px solid #ddd;overflow-wrap:anywhere}
+#preview h1{margin-bottom:5px}
+#preview h3{color:#159f8b;border-bottom:1px solid #ddd;padding-bottom:8px}
+#preview p{line-height:1.8;white-space:pre-wrap}
+.modern{border-top:9px solid #159f8b!important}
+.classic{font-family:Georgia,serif!important}
+.elegant{text-align:center!important;border-top:5px double #b18b50!important}
+.sidebar{border-right:14px solid #17243b!important}
+.minimal{border-top:2px solid #222!important}
+@media print{
+body{background:white}
+header,.editor,.no-print{display:none!important}
+main{margin:0;padding:0}
+.card{box-shadow:none;padding:0}
+#preview{border:0}
 }
-header{
-background:#17243b;
-color:white;
-padding:22px;
-text-align:center;
+</style>
+</head>
+<body>
+
+<header>
+<h1>CVora</h1>
+<p>اصنع سيرتك الذاتية باحترافية</p>
+</header>
+
+<main>
+<section class="card editor">
+<h2>المعلومات الشخصية</h2>
+<input id="name" placeholder="الاسم الكامل">
+<input id="job" placeholder="المسمى الوظيفي">
+<input id="email" placeholder="البريد الإلكتروني">
+<input id="phone" placeholder="رقم الهاتف">
+<input id="address" placeholder="المدينة والدولة">
+
+<h2>الملخص المهني</h2>
+<textarea id="summary" placeholder="اكتب نبذة عن نفسك"></textarea>
+
+<h2>الخبرات العملية</h2>
+<textarea id="experience" placeholder="خبراتك وأعمالك السابقة"></textarea>
+
+<h2>التعليم</h2>
+<textarea id="education" placeholder="الشهادات والمؤهلات"></textarea>
+
+<h2>المهارات</h2>
+<textarea id="skills" placeholder="مهاراتك"></textarea>
+
+<h2>اختر قالباً</h2>
+<div class="templates">
+<div class="template active" data-style="modern">Modern<br>عصري</div>
+<div class="template" data-style="classic">Classic<br>كلاسيكي</div>
+<div class="template" data-style="elegant">Elegant<br>أنيق</div>
+<div class="template" data-style="sidebar">Professional<br>احترافي</div>
+<div class="template" data-style="minimal">Minimal<br>بسيط</div>
+</div>
+
+<br>
+<button onclick="generate()">معاينة السيرة الذاتية</button>
+<button onclick="window.print()">تصدير PDF</button>
+</section>
+
+<section class="card">
+<h2 class="no-print">معاينة سيرتك الذاتية</h2>
+<div id="preview">
+<h1>CVora</h1>
+<p>ستظهر سيرتك الذاتية هنا.</p>
+</div>
+</section>
+</main>
+
+<script>
+let selected="modern";
+
+document.querySelectorAll(".template").forEach(item=>{
+item.onclick=()=>{
+document.querySelectorAll(".template").forEach(x=>x.classList.remove("active"));
+item.classList.add("active");
+selected=item.dataset.style;
+};
+});
+
+function generate(){
+const get=id=>document.getElementById(id).value.trim();
+const preview=document.getElementById("preview");
+
+const sections=[
+["الملخص المهني","summary"],
+["الخبرات العملية","experience"],
+["التعليم","education"],
+["المهارات","skills"]
+];
+
+let html=`
+<h1>${escapeHTML(get("name")||"الاسم الكامل")}</h1>
+<h2>${escapeHTML(get("job"))}</h2>
+<p>${escapeHTML(get("email"))} | ${escapeHTML(get("phone"))} | ${escapeHTML(get("address"))}</p>
+`;
+
+sections.forEach(([title,id])=>{
+if(get(id)){
+html+=`<h3>${title}</h3><p>${escapeHTML(get(id))}</p>`;
 }
-header h1{margin:0;color:#65d6c4;font-size:32px}
-header p{margin-bottom:0;color:#cbd5e1}
-.container{
-max-width:1100px;
-margin:30px auto;
-padding:15px;
+});
+
+preview.className=selected;
+preview.innerHTML=html;
 }
-.card{
-background:white;
-padding:25px;
-border-radius:14px;
-margin-bottom:20px;
-box-shadow:0 3px 15px #0000000b;
+
+function escapeHTML(value){
+return value.replace(/[&<>"']/g,char=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[char]));
 }
-h2{color:#17243b}
-input,textarea,select{
-width:100%;
-padding:12px;
-margin:7px 0 15px;
-border:1px solid #dce2eb;
-border-radius:8px;
-font-size:15px;
-}
-textarea{min-height:85px}
-button{
-border:0;
-padding:12px 20px;
-border-radius:8px;
-background:#19a995;
-color:white;
-font-size:15px;
-cursor:pointer;
-margin:5px;
-}
-button:hover{opacity:.85}
-.templates{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
-gap:10px;
-}
-.template{
-padding:20px 10px;
-border:2px solid #dce2eb;
-border-radius:10px;
-text-align:center;
-cursor:pointer;
-}
-.template.active{
-border-color:#19a995;
-background:#e9faf7;
-}
-#preview{
-background:white;
-padding:30px;
-min-height:400px;
-border:1px solid #ddd;
-direction:auto;
-}
-#preview h1{color:#17243b}
-#preview h3{color:#19a995;border-bottom:1px solid #ddd;padding-bottom:6px}
-#preview .contact{color:#64748b}
-#preview.classic{font-family:Georgia,serif}
-#preview.modern{border-top
+</script>
+</body>
+</html>
