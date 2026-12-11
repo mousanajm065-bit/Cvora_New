@@ -189,6 +189,8 @@ font-size:15px;
 background:var(--navy);
 color:white;
 }
+
+/* PREVIEW */
 #preview{
 background:white;
 padding:35px;
@@ -202,100 +204,120 @@ color:#159f8b;
 border-bottom:1px solid #ddd;
 padding-bottom:8px;
 }
-#preview p{line-height:1.8;white-space:pre-wrap}
+#preview p{
+line-height:1.8;
+white-space:pre-wrap;
+}
 
-/* MODERN TEMPLATE - DISTINCT PROFESSIONAL LAYOUT */
+/* MODERN TEMPLATE */
 #preview.modern{
-  padding:48px;
-  background:#fff;
-  border:1px solid #e1e8ef;
-  border-top:0;
-  border-radius:10px;
-  box-shadow:0 12px 34px #152a4512;
-  color:#34445a;
-  overflow:hidden;
+padding:0;
+border:0;
+border-radius:5px;
+overflow:hidden;
+background:#fff;
+color:#25364d;
+box-shadow:0 5px 25px #10243b12;
+}
+.modern-layout{
+display:grid;
+grid-template-columns:32% 68%;
+min-height:650px;
+direction:inherit;
+}
+.modern-sidebar{
+background:#101c32;
+color:#fff;
+padding:35px 24px;
+}
+.modern-avatar{
+width:75px;
+height:75px;
+border-radius:50%;
+background:#28c5aa;
+color:#10243b;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:30px;
+font-weight:bold;
+margin-bottom:25px;
+}
+.modern-sidebar h2{
+font-size:23px;
+line-height:1.5;
+color:#fff;
+margin:0 0 8px;
+overflow-wrap:anywhere;
+}
+.modern-job{
+color:#28c5aa;
+font-size:14px;
+line-height:1.7;
+margin-bottom:30px;
+}
+.modern-side-title{
+color:#28c5aa;
+font-size:15px;
+font-weight:bold;
+border-bottom:1px solid #ffffff35;
+padding-bottom:9px;
+margin:25px 0 14px;
+}
+.modern-contact{
+font-size:12px;
+line-height:2;
+color:#d4deea;
+overflow-wrap:anywhere;
+}
+.modern-main{
+padding:40px 32px;
+background:#fff;
+}
+.modern-heading{
+font-size:13px;
+letter-spacing:2px;
+color:#28aa98;
+font-weight:bold;
+margin:0 0 12px;
+}
+.modern-section{
+margin-bottom:32px;
+}
+.modern-section h3{
+font-size:18px;
+color:#101c32;
+border-bottom:2px solid #28c5aa;
+padding-bottom:10px;
+margin:0 0 14px;
+}
+.modern-section p{
+font-size:13px;
+line-height:2;
+color:#56657a;
+white-space:pre-wrap;
+margin:0;
+overflow-wrap:anywhere;
+}
+.modern-divider{
+height:3px;
+width:45px;
+background:#28c5aa;
+margin:15px 0 28px;
 }
 
-#preview.modern h1{
-  background:#101c32;
-  color:#fff;
-  font-size:35px;
-  font-weight:800;
-  line-height:1.35;
-  letter-spacing:.2px;
-  margin:-48px -48px 0;
-  padding:42px 48px 8px;
-  border:0;
-}
-
-#preview.modern h2{
-  background:#101c32;
-  color:#28c5aa;
-  font-size:18px;
-  font-weight:600;
-  line-height:1.5;
-  margin:0 -48px;
-  padding:0 48px 28px;
-}
-
-#preview.modern > p:first-of-type{
-  background:#eef8f6;
-  color:#40566a;
-  border-right:4px solid #28c5aa;
-  border-radius:0 0 7px 7px;
-  padding:17px 20px;
-  margin:0 -48px 34px;
-  font-size:13px;
-  line-height:2;
-  overflow-wrap:anywhere;
-}
-
-#preview.modern h3{
-  color:#101c32;
-  font-size:17px;
-  font-weight:700;
-  margin:28px 0 12px;
-  padding:0 13px 10px 0;
-  border:0;
-  border-right:4px solid #28c5aa;
-  border-bottom:1px solid #e5ebf1;
-}
-
-#preview.modern h3 + p{
-  color:#45566b;
-  font-size:14px;
-  line-height:2.05;
-  padding:0 17px 0 4px;
-  margin:0;
-  white-space:pre-wrap;
-}
-
-@media(max-width:700px){
-  #preview.modern{padding:24px}
-  #preview.modern h1{
-    font-size:27px;
-    margin:-24px -24px 0;
-    padding:30px 24px 7px;
-  }
-  #preview.modern h2{
-    margin:0 -24px;
-    padding:0 24px 22px;
-    font-size:16px;
-  }
-  #preview.modern > p:first-of-type{
-    margin:0 -24px 27px;
-    padding:14px 17px;
-  }
-  #preview.modern h3{font-size:16px}
-}
-
+/* OTHER TEMPLATES */
 #preview.classic{font-family:Georgia,serif}
 #preview.elegant{
 text-align:center;
 border-top:7px double #b18b50;
 }
 #preview.sidebar{border-right:14px solid var(--navy)}
-#preview.minimal{border-top:2px solid #222;padding:45px}
+#preview.minimal{
+border-top:2px solid #222;
+padding:45px
+}
+
 footer{
 background:var(--navy);
 color:#b9c8d9;
@@ -303,6 +325,7 @@ text-align:center;
 padding:30px;
 }
 footer strong{color:var(--teal)}
+
 @media(max-width:700px){
 .hero{padding:55px 18px}
 .hero h1{font-size:31px}
@@ -310,13 +333,58 @@ footer strong{color:var(--teal)}
 .templates{grid-template-columns:repeat(2,1fr)}
 .card{padding:20px}
 header{padding:18px}
+
+.modern-layout{
+grid-template-columns:1fr;
 }
+.modern-sidebar{
+padding:28px 22px;
+}
+.modern-main{
+padding:28px 22px;
+}
+.modern-avatar{
+width:60px;
+height:60px;
+font-size:24px;
+}
+}
+
+/* PDF */
 @media print{
+@page{
+size:A4;
+margin:0;
+}
 body{background:white}
-header,.hero,.features,footer,.editor,.no-print{display:none!important}
-main{margin:0;padding:0}
-.card{box-shadow:none;border:0;padding:0}
-#preview{border:0}
+header,.hero,.features,footer,.editor,.no-print{
+display:none!important;
+}
+main{
+margin:0;
+padding:0;
+max-width:none;
+}
+.card{
+box-shadow:none;
+border:0;
+padding:0;
+margin:0;
+}
+#preview{
+border:0;
+border-radius:0;
+box-shadow:none;
+min-height:0;
+}
+#preview.modern{
+-webkit-print-color-adjust:exact;
+print-color-adjust:exact;
+}
+.modern-sidebar{
+-webkit-print-color-adjust:exact;
+print-color-adjust:exact;
+}
 }
 </style>
 </head>
@@ -454,7 +522,8 @@ email:"البريد الإلكتروني",phone:"رقم الهاتف",
 address:"المدينة والدولة",summary:"اكتب نبذة عن نفسك",
 experience:"خبراتك وأعمالك السابقة",
 education:"الشهادات والمؤهلات",skills:"اكتب مهاراتك",
-sections:["الملخص المهني","الخبرات العملية","التعليم","المهارات"]
+sections:["الملخص المهني","الخبرات العملية","التعليم","المهارات"],
+contact:"معلومات التواصل"
 },
 en:{
 dir:"ltr",
@@ -483,15 +552,18 @@ address:"City and Country",summary:"Write a short professional summary",
 experience:"Your previous work experience",
 education:"Your education and qualifications",
 skills:"Write your skills",
-sections:["Professional Summary","Work Experience","Education","Skills"]
+sections:["Professional Summary","Work Experience","Education","Skills"],
+contact:"CONTACT"
 }
 };
 
 function toggleLang(){
 lang=lang==="ar"?"en":"ar";
 let t=words[lang];
+
 document.documentElement.lang=lang;
 document.documentElement.dir=t.dir;
+
 document.getElementById("langBtn").textContent=t.lang;
 
 const ids={
@@ -512,8 +584,10 @@ if(id==="heroTitle")el.innerHTML=t[ids[id]];
 else el.textContent=t[ids[id]];
 });
 
-["name","job","email","phone","address",
-"summary","experience","education","skills"].forEach(id=>{
+[
+"name","job","email","phone","address",
+"summary","experience","education","skills"
+].forEach(id=>{
 document.getElementById(id).placeholder=t[id];
 });
 
@@ -521,7 +595,7 @@ generate();
 }
 
 function escapeHTML(v){
-return v.replace(/[&<>"']/g,c=>({
+return String(v).replace(/[&<>"']/g,c=>({
 "&":"&amp;","<":"&lt;",">":"&gt;",
 '"':"&quot;","'":"&#39;"
 }[c]));
@@ -541,25 +615,122 @@ el.addEventListener("input",generate);
 });
 
 function generate(){
+
 let t=words[lang];
-let get=id=>escapeHTML(document.getElementById(id).value.trim());
 
-let html=`
-<h1>${get("name")||t.name}</h1>
-<h2>${get("job")}</h2>
-<p>${get("email")} | ${get("phone")} | ${get("address")}</p>
+let get=id=>escapeHTML(
+document.getElementById(id).value.trim()
+);
+
+let name=get("name")||t.name;
+let job=get("job");
+let email=get("email");
+let phone=get("phone");
+let address=get("address");
+
+let summary=get("summary");
+let experience=get("experience");
+let education=get("education");
+let skills=get("skills");
+
+let preview=document.getElementById("preview");
+
+if(selected==="modern"){
+
+let contact="";
+
+if(email)contact+=`<div>${email}</div>`;
+if(phone)contact+=`<div>${phone}</div>`;
+if(address)contact+=`<div>${address}</div>`;
+
+let sections="";
+
+const sectionData=[
+{title:t.sections[0],content:summary},
+{title:t.sections[1],content:experience},
+{title:t.sections[2],content:education},
+{title:t.sections[3],content:skills}
+];
+
+sectionData.forEach(section=>{
+if(section.content){
+sections+=`
+<section class="modern-section">
+<h3>${section.title}</h3>
+<p>${section.content}</p>
+</section>
 `;
-
-["summary","experience","education","skills"].forEach((id,i)=>{
-if(get(id)){
-html+=`<h3>${t.sections[i]}</h3><p>${get(id)}</p>`;
 }
 });
 
-let preview=document.getElementById("preview");
+preview.className="modern";
+
+preview.innerHTML=`
+<div class="modern-layout">
+
+<aside class="modern-sidebar">
+
+<div class="modern-avatar">
+${name.charAt(0)}
+</div>
+
+<h2>${name}</h2>
+
+<div class="modern-job">${job}</div>
+
+<div class="modern-side-title">${t.contact}</div>
+
+<div class="modern-contact">
+${contact||"—"}
+</div>
+
+</aside>
+
+<div class="modern-main">
+
+<div class="modern-heading">CVORA / RESUME</div>
+
+<div class="modern-divider"></div>
+
+${sections||`<p>${t.hint}</p>`}
+
+</div>
+
+</div>
+`;
+
+return;
+}
+
+/* OTHER FOUR TEMPLATES */
+
+let html=`
+<h1>${name}</h1>
+<h2>${job}</h2>
+<p>${email} | ${phone} | ${address}</p>
+`;
+
+sectionDataFallback();
+
+function sectionDataFallback(){
+[
+{title:t.sections[0],content:summary},
+{title:t.sections[1],content:experience},
+{title:t.sections[2],content:education},
+{title:t.sections[3],content:skills}
+].forEach(section=>{
+if(section.content){
+html+=`<h3>${section.title}</h3><p>${section.content}</p>`;
+}
+});
+}
+
 preview.className=selected;
 preview.innerHTML=html;
+
 }
+
+generate();
 </script>
 
 </body>
