@@ -203,55 +203,67 @@ border-bottom:1px solid #ddd;
 padding-bottom:8px;
 }
 #preview p{line-height:1.8;white-space:pre-wrap}
-#preview.modern{border-top:9px solid var(--teal)}/* MODERN TEMPLATE - PREMIUM DESIGN */
-
+#preview.modern{border-top:9px solid var(--teal)}/* MODERN TEMPLATE */
 #preview.modern{
-padding:42px;
-background:#fff;
-border-top:9px solid var(--teal);
+  padding:48px;
+  background:#fff;
+  border:1px solid #e5eaf0;
+  border-top:10px solid #159f8b;
+  box-shadow:0 8px 28px #152a4510;
+  color:#26364b;
 }
 
 #preview.modern h1{
-color:var(--navy);
-font-size:35px;
-font-weight:800;
-margin:0 0 10px;
-padding-bottom:14px;
-border-bottom:2px solid #e7edf3;
+  color:#101c32;
+  font-size:36px;
+  font-weight:800;
+  margin:0 0 8px;
+  padding:0;
+  border:0;
+  line-height:1.4;
 }
 
 #preview.modern h2{
-color:#159f8b;
-font-size:19px;
-font-weight:600;
-margin:0 0 18px;
+  color:#159f8b;
+  font-size:19px;
+  font-weight:600;
+  margin:0 0 22px;
 }
 
 #preview.modern > p:first-of-type{
-background:#f2f7fa;
-border-inline-start:4px solid var(--teal);
-padding:14px 17px;
-border-radius:7px;
-color:#526277;
-font-size:13px;
-margin:0 0 28px;
+  background:#f1f7f8;
+  border-right:4px solid #159f8b;
+  padding:15px 18px;
+  border-radius:6px;
+  color:#526277;
+  font-size:13px;
+  line-height:2;
+  margin:0 0 30px;
 }
 
 #preview.modern h3{
-color:var(--navy);
-font-size:18px;
-margin:26px 0 12px;
-padding-bottom:9px;
-border-bottom:2px solid #dce8ed;
+  color:#101c32;
+  font-size:18px;
+  font-weight:700;
+  margin:28px 0 12px;
+  padding:0 12px 10px 0;
+  border-right:4px solid #159f8b;
+  border-bottom:1px solid #e5eaf0;
 }
 
 #preview.modern h3 + p{
-color:#425168;
-font-size:14px;
-line-height:2;
-padding:0 5px;
-margin:0;
-  }
+  color:#425168;
+  font-size:14px;
+  line-height:2.1;
+  padding:0 16px;
+  margin:0;
+  white-space:pre-wrap;
+}
+
+@media(max-width:700px){
+  #preview.modern{padding:24px}
+  #preview.modern h1{font-size:27px}
+}
 #preview.classic{font-family:Georgia,serif}
 #preview.elegant{
 text-align:center;
