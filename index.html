@@ -3,59 +3,282 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CVora - AI Resume Builder</title>
+<title>CVora | Build Your Future</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f1f4f9;color:#17243b;font-family:Arial,sans-serif}
-header{background:#17243b;color:white;text-align:center;padding:20px}
-header h1{color:#55d6bd;margin:0;font-size:34px}
-header p{color:#cbd5e1}
-main{max-width:1100px;margin:25px auto;padding:15px}
-.card{background:white;padding:22px;border-radius:13px;margin-bottom:20px;box-shadow:0 3px 15px #0001}
-input,textarea{width:100%;padding:12px;margin:7px 0 13px;border:1px solid #d5dce7;border-radius:8px;font-size:15px}
-textarea{min-height:85px}
-button{padding:12px 20px;border:0;border-radius:8px;background:#159f8b;color:white;cursor:pointer;margin:5px;font-size:15px}
-button.secondary{background:#26364e}
-.templates{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
-.template{padding:17px;border:2px solid #ddd;border-radius:9px;text-align:center;cursor:pointer}
-.template.active{border-color:#159f8b;background:#e5faf5}
-#preview{background:white;padding:30px;min-height:450px;overflow-wrap:anywhere}
-#preview h1{margin:0 0 5px;font-size:30px}
-#preview h2{margin-top:5px;font-size:19px}
-#preview h3{padding-bottom:7px;border-bottom:1px solid #ddd}
-#preview p{line-height:1.7;white-space:pre-wrap}
-.modern{border-top:10px solid #159f8b}
-.classic{font-family:Georgia,serif;border:1px solid #aaa}
-.classic h1{text-align:center}
-.classic .contact{text-align:center}
-.elegant{font-family:Georgia,serif;text-align:center;border-top:7px double #b18b50}
-.elegant h3{color:#a17b3d}
-.sidebar{border-right:16px solid #17243b}
-.sidebar h3{background:#17243b;color:white;padding:10px}
-.minimal{border-top:2px solid #222;padding:45px}
-.minimal h3{border-bottom:2px solid #222;text-transform:uppercase}
-.language{float:left}
-@media(max-width:600px){#preview{padding:16px}.card{padding:15px}}
+:root{
+--navy:#101c32;
+--blue:#1b3454;
+--teal:#28c5aa;
+--light:#f4f7fb;
+--text:#24344d;
+}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:var(--light);
+color:var(--text);
+}
+header{
+background:var(--navy);
+padding:22px 7%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+color:white;
+}
+.logo{
+font-size:30px;
+font-weight:bold;
+letter-spacing:1px;
+color:var(--teal);
+}
+.logo span{color:white}
+.lang{
+background:transparent;
+border:1px solid #ffffff55;
+color:white;
+padding:10px 18px;
+border-radius:8px;
+cursor:pointer;
+}
+.hero{
+background:linear-gradient(125deg,#101c32,#24466c);
+color:white;
+padding:75px 20px;
+text-align:center;
+}
+.hero h1{
+font-size:42px;
+margin:0 0 18px;
+line-height:1.3;
+}
+.hero h1 span{color:var(--teal)}
+.hero p{
+color:#c5d2e2;
+font-size:17px;
+line-height:1.8;
+max-width:600px;
+margin:0 auto 28px;
+}
+.start{
+display:inline-block;
+background:var(--teal);
+color:#10243b;
+padding:15px 32px;
+border-radius:9px;
+font-weight:bold;
+text-decoration:none;
+cursor:pointer;
+border:0;
+font-size:16px;
+}
+.features{
+max-width:1100px;
+margin:-30px auto 40px;
+padding:0 15px;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+}
+.feature{
+background:white;
+padding:25px 15px;
+border-radius:13px;
+text-align:center;
+box-shadow:0 5px 25px #152a4510;
+}
+.feature strong{
+display:block;
+margin-bottom:9px;
+color:var(--blue);
+font-size:17px;
+}
+.feature p{color:#77859a;font-size:14px;margin:0}
+main{
+max-width:1100px;
+margin:40px auto;
+padding:15px;
+}
+.section-title{
+text-align:center;
+margin:45px 0 25px;
+}
+.section-title h2{
+font-size:29px;
+color:var(--navy);
+margin-bottom:10px;
+}
+.section-title p{color:#8290a4}
+.card{
+background:white;
+padding:30px;
+border-radius:16px;
+margin-bottom:22px;
+box-shadow:0 5px 25px #152a450b;
+border:1px solid #e9edf3;
+}
+.card h2{
+font-size:20px;
+color:var(--blue);
+margin-top:0;
+}
+input,textarea{
+width:100%;
+padding:14px;
+margin:8px 0 17px;
+border:1px solid #dce3ec;
+border-radius:9px;
+background:#fafbfd;
+font-size:15px;
+font-family:inherit;
+}
+input:focus,textarea:focus{
+outline:none;
+border-color:var(--teal);
+box-shadow:0 0 0 3px #28c5aa18;
+}
+textarea{min-height:100px;resize:vertical}
+.templates{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:12px;
+}
+.template{
+background:#f8fafc;
+padding:22px 8px;
+border:2px solid #e3e8ef;
+border-radius:11px;
+text-align:center;
+cursor:pointer;
+transition:.2s;
+font-weight:bold;
+}
+.template:hover,.template.active{
+border-color:var(--teal);
+background:#eafffa;
+transform:translateY(-3px);
+}
+.template small{
+display:block;
+margin-top:8px;
+color:#8794a5;
+font-weight:normal;
+}
+.actions{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+margin-top:20px;
+}
+button{
+cursor:pointer;
+font-family:inherit;
+}
+.action{
+padding:14px 24px;
+border:0;
+border-radius:9px;
+background:var(--teal);
+color:#10243b;
+font-weight:bold;
+font-size:15px;
+}
+.action.dark{
+background:var(--navy);
+color:white;
+}
+#preview{
+background:white;
+padding:35px;
+min-height:400px;
+border:1px solid #e1e5eb;
+overflow-wrap:anywhere;
+}
+#preview h1{font-size:30px;margin-bottom:5px}
+#preview h3{
+color:#159f8b;
+border-bottom:1px solid #ddd;
+padding-bottom:8px;
+}
+#preview p{line-height:1.8;white-space:pre-wrap}
+#preview.modern{border-top:9px solid var(--teal)}
+#preview.classic{font-family:Georgia,serif}
+#preview.elegant{
+text-align:center;
+border-top:7px double #b18b50;
+}
+#preview.sidebar{border-right:14px solid var(--navy)}
+#preview.minimal{border-top:2px solid #222;padding:45px}
+footer{
+background:var(--navy);
+color:#b9c8d9;
+text-align:center;
+padding:30px;
+}
+footer strong{color:var(--teal)}
+@media(max-width:700px){
+.hero{padding:55px 18px}
+.hero h1{font-size:31px}
+.features{grid-template-columns:1fr}
+.templates{grid-template-columns:repeat(2,1fr)}
+.card{padding:20px}
+header{padding:18px}
+}
 @media print{
 body{background:white}
-header,.editor,.no-print{display:none!important}
+header,.hero,.features,footer,.editor,.no-print{display:none!important}
 main{margin:0;padding:0}
-.card{box-shadow:none;padding:0}
+.card{box-shadow:none;border:0;padding:0}
 #preview{border:0}
 }
 </style>
 </head>
+
 <body>
 
 <header>
-<button class="language secondary" onclick="toggleLang()">English</button>
-<h1>CVora</h1>
-<p id="tagline">أنشئ سيرتك الذاتية باحترافية</p>
+<div class="logo">CV<span>ora</span></div>
+<button class="lang" onclick="toggleLang()" id="langBtn">English</button>
 </header>
 
-<main>
+<section class="hero">
+<h1 id="heroTitle">مستقبلك المهني يبدأ من <span>سيرتك الذاتية</span></h1>
+<p id="heroDesc">
+أنشئ سيرة ذاتية احترافية تبرز مهاراتك وخبراتك
+وتساعدك على الوصول إلى فرصتك القادمة.
+</p>
+<button class="start" onclick="document.getElementById('builder').scrollIntoView({behavior:'smooth'})" id="startBtn">
+أنشئ سيرتك الآن
+</button>
+</section>
+
+<section class="features">
+<div class="feature">
+<strong id="f1">تصميم احترافي</strong>
+<p id="f1d">قوالب أنيقة تناسب سوق العمل</p>
+</div>
+<div class="feature">
+<strong id="f2">سهل الاستخدام</strong>
+<p id="f2d">أنشئ سيرتك بخطوات بسيطة</p>
+</div>
+<div class="feature">
+<strong id="f3">تحميل PDF</strong>
+<p id="f3d">احفظ سيرتك وشاركها بسهولة</p>
+</div>
+</section>
+
+<main id="builder">
+
+<div class="section-title">
+<h2 id="builderTitle">أنشئ سيرتك الذاتية</h2>
+<p id="builderDesc">املأ معلوماتك وشاهد النتيجة مباشرة</p>
+</div>
+
 <section class="card editor">
-<h2 id="personalTitle">المعلومات الشخصية</h2>
+<h2 id="personal">المعلومات الشخصية</h2>
+
 <input id="name" placeholder="الاسم الكامل">
 <input id="job" placeholder="المسمى الوظيفي">
 <input id="email" placeholder="البريد الإلكتروني">
@@ -72,105 +295,158 @@ main{margin:0;padding:0}
 <textarea id="education" placeholder="الشهادات والمؤهلات"></textarea>
 
 <h2 id="skillsTitle">المهارات</h2>
-<textarea id="skills" placeholder="مهاراتك"></textarea>
+<textarea id="skills" placeholder="اكتب مهاراتك"></textarea>
 
-<h2 id="templateTitle">اختر قالب سيرتك الذاتية</h2>
+<h2 id="templateTitle">اختر التصميم المناسب</h2>
+
 <div class="templates">
-<div class="template active" data-style="modern">Modern<br>عصري</div>
-<div class="template" data-style="classic">Classic<br>كلاسيكي</div>
-<div class="template" data-style="elegant">Elegant<br>أنيق</div>
-<div class="template" data-style="sidebar">Professional<br>احترافي</div>
-<div class="template" data-style="minimal">Minimal<br>بسيط</div>
+<div class="template active" data-style="modern">
+Modern<small>عصري</small>
+</div>
+<div class="template" data-style="classic">
+Classic<small>كلاسيكي</small>
+</div>
+<div class="template" data-style="elegant">
+Elegant<small>أنيق</small>
+</div>
+<div class="template" data-style="sidebar">
+Professional<small>احترافي</small>
+</div>
+<div class="template" data-style="minimal">
+Minimal<small>بسيط</small>
+</div>
 </div>
 
-<br>
-<button onclick="generate()" id="previewBtn">معاينة السيرة الذاتية</button>
-<button onclick="window.print()" id="pdfBtn">تحميل PDF</button>
+<div class="actions">
+<button class="action" onclick="generate()" id="previewBtn">معاينة السيرة الذاتية</button>
+<button class="action dark" onclick="window.print()" id="pdfBtn">تحميل PDF</button>
+</div>
 </section>
 
 <section class="card">
 <h2 class="no-print" id="previewTitle">معاينة السيرة الذاتية</h2>
 <div id="preview" class="modern">
-<p>ستظهر سيرتك الذاتية هنا.</p>
+<h1>CVora</h1>
+<p id="previewHint">ستظهر سيرتك الذاتية هنا.</p>
 </div>
 </section>
+
 </main>
+
+<footer>
+<strong>CVora</strong>
+<p>Build Your Future. One CV at a Time.</p>
+</footer>
 
 <script>
 let lang="ar";
 let selected="modern";
 
-const translations={
+const words={
 ar:{
-tagline:"أنشئ سيرتك الذاتية باحترافية",
-personalTitle:"المعلومات الشخصية",
+dir:"rtl",
+lang:"English",
+hero:"مستقبلك المهني يبدأ من <span>سيرتك الذاتية</span>",
+desc:"أنشئ سيرة ذاتية احترافية تبرز مهاراتك وخبراتك وتساعدك على الوصول إلى فرصتك القادمة.",
+start:"أنشئ سيرتك الآن",
+f1:"تصميم احترافي",f1d:"قوالب أنيقة تناسب سوق العمل",
+f2:"سهل الاستخدام",f2d:"أنشئ سيرتك بخطوات بسيطة",
+f3:"تحميل PDF",f3d:"احفظ سيرتك وشاركها بسهولة",
+builder:"أنشئ سيرتك الذاتية",
+builderDesc:"املأ معلوماتك وشاهد النتيجة مباشرة",
+personal:"المعلومات الشخصية",
 summaryTitle:"الملخص المهني",
 experienceTitle:"الخبرات العملية",
 educationTitle:"التعليم",
 skillsTitle:"المهارات",
-templateTitle:"اختر قالب سيرتك الذاتية",
+templateTitle:"اختر التصميم المناسب",
 previewBtn:"معاينة السيرة الذاتية",
 pdfBtn:"تحميل PDF",
 previewTitle:"معاينة السيرة الذاتية",
+hint:"ستظهر سيرتك الذاتية هنا.",
 name:"الاسم الكامل",job:"المسمى الوظيفي",
 email:"البريد الإلكتروني",phone:"رقم الهاتف",
 address:"المدينة والدولة",summary:"اكتب نبذة عن نفسك",
 experience:"خبراتك وأعمالك السابقة",
-education:"الشهادات والمؤهلات",skills:"مهاراتك",
-sections:["الملخص المهني","الخبرات العملية","التعليم","المهارات"],
-empty:"ستظهر سيرتك الذاتية هنا.",
-language:"English"
+education:"الشهادات والمؤهلات",skills:"اكتب مهاراتك",
+sections:["الملخص المهني","الخبرات العملية","التعليم","المهارات"]
 },
 en:{
-tagline:"Create your professional resume",
-personalTitle:"Personal Information",
+dir:"ltr",
+lang:"العربية",
+hero:'Your Career Starts With <span>Your Resume</span>',
+desc:"Create a professional resume that highlights your skills and experience and helps you reach your next opportunity.",
+start:"Create Your Resume",
+f1:"Professional Design",f1d:"Beautiful templates for your career",
+f2:"Easy to Use",f2d:"Build your resume in simple steps",
+f3:"PDF Export",f3d:"Save and share your resume easily",
+builder:"Build Your Resume",
+builderDesc:"Enter your information and see the result instantly",
+personal:"Personal Information",
 summaryTitle:"Professional Summary",
 experienceTitle:"Work Experience",
 educationTitle:"Education",
 skillsTitle:"Skills",
-templateTitle:"Choose Your Resume Template",
+templateTitle:"Choose Your Design",
 previewBtn:"Preview Resume",
 pdfBtn:"Download PDF",
 previewTitle:"Resume Preview",
+hint:"Your resume will appear here.",
 name:"Full Name",job:"Job Title",
 email:"Email Address",phone:"Phone Number",
 address:"City and Country",summary:"Write a short professional summary",
 experience:"Your previous work experience",
 education:"Your education and qualifications",
-skills:"Your skills",
-sections:["Professional Summary","Work Experience","Education","Skills"],
-empty:"Your resume will appear here.",
-language:"العربية"
+skills:"Write your skills",
+sections:["Professional Summary","Work Experience","Education","Skills"]
 }
 };
 
 function toggleLang(){
 lang=lang==="ar"?"en":"ar";
-let t=translations[lang];
+let t=words[lang];
 document.documentElement.lang=lang;
-document.documentElement.dir=lang==="ar"?"rtl":"ltr";
-document.querySelector(".language").textContent=t.language;
-Object.keys(t).forEach(key=>{
-let el=document.getElementById(key);
-if(el && key!=="sections")el.textContent=t[key];
+document.documentElement.dir=t.dir;
+document.getElementById("langBtn").textContent=t.lang;
+
+const ids={
+heroTitle:"hero",heroDesc:"desc",startBtn:"start",
+f1:"f1",f1d:"f1d",f2:"f2",f2d:"f2d",
+f3:"f3",f3d:"f3d",builderTitle:"builder",
+builderDesc:"builderDesc",personal:"personal",
+summaryTitle:"summaryTitle",experienceTitle:"experienceTitle",
+educationTitle:"educationTitle",skillsTitle:"skillsTitle",
+templateTitle:"templateTitle",previewBtn:"previewBtn",
+pdfBtn:"pdfBtn",previewTitle:"previewTitle",
+previewHint:"hint"
+};
+
+Object.keys(ids).forEach(id=>{
+let el=document.getElementById(id);
+if(id==="heroTitle")el.innerHTML=t[ids[id]];
+else el.textContent=t[ids[id]];
 });
-["name","job","email","phone","address","summary","experience","education","skills"].forEach(id=>{
+
+["name","job","email","phone","address",
+"summary","experience","education","skills"].forEach(id=>{
 document.getElementById(id).placeholder=t[id];
 });
+
 generate();
 }
 
-function escapeHTML(value){
-return value.replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+function escapeHTML(v){
+return v.replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",
+'"':"&quot;","'":"&#39;"
 }[c]));
 }
 
-document.querySelectorAll(".template").forEach(item=>{
-item.onclick=()=>{
+document.querySelectorAll(".template").forEach(el=>{
+el.onclick=()=>{
 document.querySelectorAll(".template").forEach(x=>x.classList.remove("active"));
-item.classList.add("active");
-selected=item.dataset.style;
+el.classList.add("active");
+selected=el.dataset.style;
 generate();
 };
 });
@@ -180,23 +456,26 @@ el.addEventListener("input",generate);
 });
 
 function generate(){
-let t=translations[lang];
+let t=words[lang];
 let get=id=>escapeHTML(document.getElementById(id).value.trim());
-let sections=["summary","experience","education","skills"];
+
 let html=`
 <h1>${get("name")||t.name}</h1>
 <h2>${get("job")}</h2>
-<p class="contact">${get("email")} | ${get("phone")} | ${get("address")}</p>
+<p>${get("email")} | ${get("phone")} | ${get("address")}</p>
 `;
-sections.forEach((id,i)=>{
+
+["summary","experience","education","skills"].forEach((id,i)=>{
 if(get(id)){
 html+=`<h3>${t.sections[i]}</h3><p>${get(id)}</p>`;
 }
 });
+
 let preview=document.getElementById("preview");
 preview.className=selected;
 preview.innerHTML=html;
 }
 </script>
+
 </body>
-</html>
+  </html>
