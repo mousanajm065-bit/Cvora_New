@@ -203,67 +203,92 @@ border-bottom:1px solid #ddd;
 padding-bottom:8px;
 }
 #preview p{line-height:1.8;white-space:pre-wrap}
-#preview.modern{border-top:9px solid var(--teal)}/* MODERN TEMPLATE */
+
+/* MODERN TEMPLATE - DISTINCT PROFESSIONAL LAYOUT */
 #preview.modern{
   padding:48px;
   background:#fff;
-  border:1px solid #e5eaf0;
-  border-top:10px solid #159f8b;
-  box-shadow:0 8px 28px #152a4510;
-  color:#26364b;
+  border:1px solid #e1e8ef;
+  border-top:0;
+  border-radius:10px;
+  box-shadow:0 12px 34px #152a4512;
+  color:#34445a;
+  overflow:hidden;
 }
 
 #preview.modern h1{
-  color:#101c32;
-  font-size:36px;
+  background:#101c32;
+  color:#fff;
+  font-size:35px;
   font-weight:800;
-  margin:0 0 8px;
-  padding:0;
+  line-height:1.35;
+  letter-spacing:.2px;
+  margin:-48px -48px 0;
+  padding:42px 48px 8px;
   border:0;
-  line-height:1.4;
 }
 
 #preview.modern h2{
-  color:#159f8b;
-  font-size:19px;
+  background:#101c32;
+  color:#28c5aa;
+  font-size:18px;
   font-weight:600;
-  margin:0 0 22px;
+  line-height:1.5;
+  margin:0 -48px;
+  padding:0 48px 28px;
 }
 
 #preview.modern > p:first-of-type{
-  background:#f1f7f8;
-  border-right:4px solid #159f8b;
-  padding:15px 18px;
-  border-radius:6px;
-  color:#526277;
+  background:#eef8f6;
+  color:#40566a;
+  border-right:4px solid #28c5aa;
+  border-radius:0 0 7px 7px;
+  padding:17px 20px;
+  margin:0 -48px 34px;
   font-size:13px;
   line-height:2;
-  margin:0 0 30px;
+  overflow-wrap:anywhere;
 }
 
 #preview.modern h3{
   color:#101c32;
-  font-size:18px;
+  font-size:17px;
   font-weight:700;
   margin:28px 0 12px;
-  padding:0 12px 10px 0;
-  border-right:4px solid #159f8b;
-  border-bottom:1px solid #e5eaf0;
+  padding:0 13px 10px 0;
+  border:0;
+  border-right:4px solid #28c5aa;
+  border-bottom:1px solid #e5ebf1;
 }
 
 #preview.modern h3 + p{
-  color:#425168;
+  color:#45566b;
   font-size:14px;
-  line-height:2.1;
-  padding:0 16px;
+  line-height:2.05;
+  padding:0 17px 0 4px;
   margin:0;
   white-space:pre-wrap;
 }
 
 @media(max-width:700px){
   #preview.modern{padding:24px}
-  #preview.modern h1{font-size:27px}
+  #preview.modern h1{
+    font-size:27px;
+    margin:-24px -24px 0;
+    padding:30px 24px 7px;
+  }
+  #preview.modern h2{
+    margin:0 -24px;
+    padding:0 24px 22px;
+    font-size:16px;
+  }
+  #preview.modern > p:first-of-type{
+    margin:0 -24px 27px;
+    padding:14px 17px;
+  }
+  #preview.modern h3{font-size:16px}
 }
+
 #preview.classic{font-family:Georgia,serif}
 #preview.elegant{
 text-align:center;
